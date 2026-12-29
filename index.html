@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mactus Automation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo-wrap">
+        <img
+          src="{{ url_for('static', filename='images/mactus-logo.png') }}"
+          alt="Mactus Automation logo"
+          class="brand-logo"
+        >
+      </div>
+
+      <div>
+        <strong>Mactus</strong>
+        <span>Automation</span>
+      </div>
+    </div>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <button class="nav-item active" data-page="overview">
+      <span>▦</span> Overview
+    </button>
+
+    <button class="nav-item" data-page="batches">
+      <span>▤</span> Batches & Plates
+    </button>
+
+    <button class="nav-item" data-page="machine">
+      <span>⌘</span> Machine Control
+    </button>
+
+    <button class="nav-item" data-page="history">
+      <span>◷</span> Run History
+    </button>
+
+    <div class="side-label settings-label">CONFIGURATION</div>
+
+    <button class="nav-item" data-page="settings">
+      <span>⚙</span> Settings
+    </button>
+
+    <div class="sidebar-bottom">
+
+      <div class="user-chip">
+        <div class="avatar">{{ username[:1]|upper }}</div>
+
+        <div>
+          <strong>{{ username }}</strong>
+          <small>{{ "Administrator" if is_admin else "Operator" }}</small>
+        </div>
+      </div>
+
+      <form action="{{ url_for('logout') }}" method="post">
+        <button class="logout-btn">Sign out ↗</button>
+      </form>
+
+    </div>
+
+  </aside>
+
+
+  <main class="main-area">
+
+    <header class="topbar">
+
+      <div>
+        <p class="eyebrow">MACTUS AUTOMATION / CONTROL PANEL</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+
+      <div class="top-actions">
+        <span id="connection-pill" class="status-pill offline">
+          <i></i> Disconnected
+        </span>
+
+        <span class="operator-label">
+          Operator: {{ username }}
+        </span>
+      </div>
+
+    </header>
+
+
+    <!-- OVERVIEW -->
+
+    <section class="page active" id="page-overview">
+
+      <div class="welcome-row">
+        <h2>System overview</h2>
+
+        <button class="primary-btn" data-goto="batches">
+          ＋ Create new batch
+        </button>
+      </div>
+
+
+      <div class="stat-grid">
+
+        <article class="stat-card">
+          <span>Active batch</span>
+          <strong id="stat-active">—</strong>
+          <small id="stat-batch-name">No active batch</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Completed plates</span>
+          <strong id="stat-plates">0</strong>
+          <small>Across all batches</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Completed batches</span>
+          <strong id="stat-batches">0</strong>
+          <small>Run history total</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Machine connection</span>
+          <strong id="stat-machine">Offline</strong>
+          <small id="stat-machine-message">Configure Pi connection</small>
+        </article>
+
+      </div>
+
+
+      <div class="content-grid">
+
+        <article class="panel">
+
+          <div class="panel-heading">
+            <h3>Current batch</h3>
+            <span class="soft-tag" id="overview-plate-tag">Up to 8 plates / batch</span>
+          </div>
+
+          <div id="overview-plates" class="empty-state">
+            No active batch. Create a batch to begin.
+          </div>
+
+        </article>
+
+
+        <article class="panel connection-panel">
+
+          <div class="panel-heading">
+            <h3>Machine connection</h3>
+            <span class="connection-icon">⌁</span>
+          </div>
+
+          <div class="connection-detail">
+            <span class="muted">Raspberry Pi</span>
+            <strong id="overview-pi-ip">Not configured</strong>
+          </div>
+
+          <div class="connection-detail">
+            <span class="muted">Moonraker port</span>
+            <strong>7125</strong>
+          </div>
+
+          <div class="connection-detail">
+            <span class="muted">API key</span>
+            <strong id="overview-key-state">Not configured</strong>
+          </div>
+
+          <button class="secondary-btn full" data-goto="machine">
+            Configure connection
+          </button>
+
+        </article>
+
+      </div>
+
+
+      <article class="panel">
+
+        <div class="panel-heading">
+          <h3>Batches</h3>
+        </div>
+
+        <div id="overview-batches-table" class="table-wrap">
+          <div class="empty-state">No batches yet.</div>
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- BATCHES AND PLATES -->
+
+    <section class="page" id="page-batches">
+
+      <div class="welcome-row">
+        <h2>Batches & Plates</h2>
+      </div>
+
+
+      <div class="content-grid batch-grid">
+
+        <article class="panel">
+
+          <div class="panel-heading">
+            <h3>New batch</h3>
+            <span class="soft-tag" id="batch-plate-badge">8 plates</span>
+          </div>
+
+
+          <form id="batch-form" class="form-grid">
+
+            <label class="span-2">
+              Batch name
+              <input
+                id="batch-name"
+                placeholder="e.g. Demo Batch 01"
+                required
+              >
+            </label>
+
+
+            <label>
+              Operator
+              <input
+                id="batch-operator"
+                value="{{ username }}"
+                required
+              >
+            </label>
+
+
+            <label>
+              Number of plates (1–8)
+              <div class="plate-stepper">
+                <button
+                  type="button"
+                  id="decrease-plates-btn"
+                  class="stepper-btn"
+                  aria-label="Decrease number of plates"
+                >−</button>
+                <input
+                  id="plate-count"
+                  type="number"
+                  min="1"
+                  max="8"
+                  value="8"
+                  required
+                >
+                <button
+                  type="button"
+                  id="increase-plates-btn"
+                  class="stepper-btn"
+                  aria-label="Increase number of plates"
+                >+</button>
+              </div>
+            </label>
+
+
+            <label>
+              Sample / media type
+              <select id="media-type" required>
+                <option value="Nutrient Agar">Nutrient Agar</option>
+                <option value="Blood Agar">Blood Agar</option>
+                <option value="MacConkey Agar">MacConkey Agar</option>
+                <option value="Sabouraud Agar">Sabouraud Agar</option>
+                <option value="Others">Others</option>
+              </select>
+            </label>
+
+
+            <label id="media-other-wrap" class="hidden">
+              Specify media type
+              <input
+                id="media-type-other"
+                placeholder="Type custom media name"
+              >
+            </label>
+
+
+            <label class="span-2">
+              Sample ID prefix
+              <input
+                id="sample-prefix"
+                value="SAMPLE"
+                required
+              >
+            </label>
+
+
+            <div class="span-2 autogen-plates-box">
+              <div class="autogen-header">
+                <strong>Autogenerated plate IDs & editable names</strong>
+                <span class="muted">Edit any plate name if needed</span>
+              </div>
+              <div id="autogenerated-plates-list" class="autogen-plates-list"></div>
+            </div>
+
+
+            <div class="span-2">
+
+              <label>Exposure duration</label>
+
+              <div class="duration-inputs">
+
+                <input
+                  id="duration-value"
+                  type="number"
+                  min="1"
+                  value="4"
+                  required
+                >
+
+                <select id="duration-unit">
+                  <option value="seconds">Seconds</option>
+                  <option value="minutes">Minutes</option>
+                  <option value="hours" selected>Hours</option>
+                </select>
+
+              </div>
+
+            </div>
+
+
+            <label class="span-2">
+              Batch notes (optional)
+
+              <textarea
+                id="batch-notes"
+                rows="2"
+                placeholder="Additional run information"
+              ></textarea>
+            </label>
+
+
+            <div class="span-2 review-box">
+
+              <strong>Before starting</strong>
+
+              <p id="batch-review">
+                8 plates will be created.
+              </p>
+
+              <label class="check-row">
+                <input type="checkbox" id="confirm-batch" required>
+                I confirm the batch settings and machine is ready.
+              </label>
+
+            </div>
+
+
+            <button class="primary-btn span-2" type="submit">
+              Start batch
+            </button>
+
+            <div id="batch-message" class="span-2 form-message"></div>
+
+          </form>
+
+        </article>
+
+
+        <article class="panel">
+
+          <div class="panel-heading">
+            <h3>Plate sequence</h3>
+          </div>
+
+          <div id="batch-plates" class="plate-list empty-state">
+            No active batch.
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- MACHINE CONTROL -->
+
+    <section class="page" id="page-machine">
+
+      <div class="welcome-row">
+        <h2>Machine control</h2>
+
+        <button id="refresh-machine" class="secondary-btn">
+          ↻ Refresh status
+        </button>
+      </div>
+
+
+      <div class="content-grid machine-grid">
+
+        <article class="panel">
+
+          <h3>Moonraker connection</h3>
+
+          <div class="machine-state">
+
+            <span id="machine-state-dot" class="state-dot"></span>
+
+            <div>
+              <strong id="machine-state-text">Disconnected</strong>
+              <p id="machine-state-detail" class="muted">
+                Not connected
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="connection-detail">
+            <span class="muted">Host</span>
+            <strong id="machine-host">Not configured</strong>
+          </div>
+
+          <div class="connection-detail">
+            <span class="muted">Port</span>
+            <strong>7125</strong>
+          </div>
+
+        </article>
+
+
+        <article class="panel">
+
+          <div class="panel-heading">
+            <h3>Connection settings</h3>
+          </div>
+
+          <form id="connection-form" class="form-grid">
+
+            <label class="span-2">
+              Raspberry Pi IP address
+
+              <input
+                id="pi-ip"
+                placeholder="192.168.33.6"
+                required
+              >
+            </label>
+
+
+            <label class="span-2">
+              Moonraker API key
+
+              <input
+                id="api-key"
+                type="password"
+                placeholder="Paste API key"
+                autocomplete="new-password"
+              >
+            </label>
+
+
+            <button class="primary-btn span-2" type="submit">
+              Save and test connection
+            </button>
+
+            <div id="connection-message" class="span-2 form-message"></div>
+
+          </form>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- RUN HISTORY -->
+
+    <section class="page" id="page-history">
+
+      <div class="welcome-row">
+        <h2>Run history</h2>
+      </div>
+
+
+      <article class="panel">
+
+        <div class="panel-heading">
+          <h3>Batch records</h3>
+        </div>
+
+        <div id="history-table" class="table-wrap">
+          Loading history…
+        </div>
+
+
+        <div class="download-row">
+
+          <a class="download-btn" href="/api/export/batches">
+            Download batches.csv ↓
+          </a>
+
+          <a class="download-btn" href="/api/export/plates">
+            Download plates.csv ↓
+          </a>
+
+          <a class="download-btn" href="/api/export/events">
+            Download events.csv ↓
+          </a>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section class="page" id="page-settings">
+
+      <div class="welcome-row">
+        <h2>Settings</h2>
+      </div>
+
+
+      <div class="content-grid settings-grid">
+
+        <article class="panel account-panel">
+
+          <h3>User accounts</h3>
+
+          {% if is_admin %}
+            <button
+              type="button"
+              class="secondary-btn full"
+              id="manage-users-btn"
+            >
+              Manage User Accounts
+            </button>
+          {% else %}
+            <p class="muted">
+              Contact an administrator to manage your account.
+            </p>
+          {% endif %}
+
+        </article>
+
+
+        <article class="panel delete-batch-panel">
+
+          <h3>Batch deletion</h3>
+
+          <div class="delete-batch-controls">
+            <select id="delete-batch-select">
+              <option value="">Select a batch to delete</option>
+            </select>
+
+            <button
+              type="button"
+              class="danger-btn"
+              id="delete-batch-btn"
+            >
+              Delete batch
+            </button>
+          </div>
+
+          <div id="delete-batch-message" class="form-message"></div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <footer>
+      MACTUS AUTOMATION
+      <span>Local batch monitoring system</span>
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- USER ACCOUNT DIALOG -->
+
+{% if is_admin %}
+
+<dialog id="account-dialog" class="account-dialog">
+
+  <div class="dialog-header">
+
+    <h2>Manage User Accounts</h2>
+
+    <button
+      type="button"
+      class="dialog-close"
+      id="close-account-dialog"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="account-tabs">
+
+    <button
+      type="button"
+      class="account-tab active"
+      data-account-mode="create"
+    >
+      Create User
+    </button>
+
+    <button
+      type="button"
+      class="account-tab"
+      data-account-mode="reset"
+    >
+      Reset Password
+    </button>
+
+  </div>
+
+
+  <!-- CREATE USER -->
+
+  <form id="create-user-form" class="form-grid account-form">
+
+    <label class="span-2">
+      New User ID
+
+      <input
+        id="new-username"
+        type="text"
+        minlength="3"
+        maxlength="32"
+        pattern="[A-Za-z0-9_.-]+"
+        autocomplete="off"
+        required
+      >
+    </label>
+
+
+    <label class="span-2">
+      Password
+
+      <input
+        id="new-user-password"
+        type="password"
+        minlength="10"
+        autocomplete="new-password"
+        required
+      >
+    </label>
+
+
+    <button class="primary-btn span-2" type="submit">
+      Create Account
+    </button>
+
+    <div
+      id="create-user-message"
+      class="span-2 form-message"
+      aria-live="polite"
+    ></div>
+
+  </form>
+
+
+  <!-- RESET PASSWORD -->
+
+  <form
+    id="reset-user-form"
+    class="form-grid account-form"
+    hidden
+  >
+
+    <label class="span-2">
+      Select Existing User ID
+
+      <select id="existing-username" required>
+        <option value="">Select user</option>
+      </select>
+    </label>
+
+
+    <label class="span-2">
+      New Password
+
+      <input
+        id="reset-user-password"
+        type="password"
+        minlength="10"
+        autocomplete="new-password"
+        required
+      >
+    </label>
+
+
+    <button class="primary-btn span-2" type="submit">
+      Reset Password
+    </button>
+
+    <div
+      id="reset-user-message"
+      class="span-2 form-message"
+      aria-live="polite"
+    ></div>
+
+  </form>
+
+</dialog>
+
+{% endif %}
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

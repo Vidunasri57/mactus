@@ -1,0 +1,11 @@
+batch_id,batch_name,created_at,operator,media_type,exposure_seconds,exposure_label,notes,total_plates,status,completed_at
+B-20261126-131131,Demo batch 1,2026-11-26T07:41:31+00:00,Administrator,Nutrient Agar,14400,4 hours,,4,COMPLETED,2026-11-26T07:41:31+00:00
+B-20261126-135231,Final demo,2026-11-26T08:22:31+00:00,Administrator,Nutrient Agar,5,5 seconds,,4,COMPLETED,2026-11-26T08:27:20+00:00
+B-20261126-144556,Final demo 4plate,2026-11-26T09:15:56+00:00,Administrator,Nutrient Agar,5,5 seconds,,4,COMPLETED,2026-11-26T09:21:01+00:00
+B-20261127-100953,Demo batch 1,2026-11-27T04:39:53+00:00,Administrator,Nutrient Agar,5,5 seconds,,4,COMPLETED,2026-11-27T04:44:59+00:00
+B-20261127-102335,Demo batch 1,2026-11-27T04:53:35+00:00,Administrator,Nutrient Agar,5,5 seconds,,4,STOPPED,2026-11-27T04:54:48+00:00
+B-20261127-102720,Demo batch 1,2026-11-27T04:57:20+00:00,Administrator,Nutrient Agar,5,5 seconds,,4,COMPLETED,2026-11-27T05:01:47+00:00
+B-20261127-104207,Final demo 4plate,2026-11-27T05:12:07+00:00,Administrator,Nutrient Agar,1,1 seconds,,4,COMPLETED,2026-11-27T05:16:32+00:00
+B-20261127-105635,Demo batch 27th,2026-11-27T05:26:35+00:00,Administrator,Nutrient Agar,1,1 seconds,,4,STOPPED,2026-11-27T05:26:49+00:00
+B-20261127-105714,Demo batch 27th,2026-11-27T05:27:14+00:00,Administrator,Nutrient Agar,1,1 seconds,,4,STOPPED,2026-11-27T05:27:31+00:00
+B-20261127-105903,Demo batch 27th,2026-11-27T05:29:03+00:00,Administrator,Nutrient Agar,1,1 seconds,,4,STOPPED,2026-11-27T05:29:20+00:00

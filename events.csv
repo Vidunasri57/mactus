@@ -1,0 +1,38 @@
+event_id,timestamp,batch_id,plate_id,plate_number,event,rotation_count,direction,details
+5d5a77e6e6d2,2026-11-02T10:53:53+00:00,,,,user_created,,,New operator account created: mactus_automation_user2
+3414feaef163,2026-11-26T07:41:31+00:00,B-20261126-131131,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 14400s. Running PLATES_4_GCODE on hardware until full completion.
+2f99e32a0b01,2026-11-26T07:41:31+00:00,B-20261126-131131,,,macro_started,,,Executing full PLATES_4_GCODE sequence on hardware.
+8f836606a36c,2026-11-26T07:41:32+00:00,B-20261126-131131,,,batch_completed_hw_verified,,,Completed full PLATES_4_GCODE execution on hardware.
+423499e5d9e5,2026-11-26T08:22:31+00:00,B-20261126-135231,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 5s. Running PLATES_FOUR_GCODE on hardware until full completion.
+28b08894a553,2026-11-26T08:22:31+00:00,B-20261126-135231,,,macro_started,,,Executing full PLATES_FOUR_GCODE sequence on hardware.
+6ce4fe6abb4f,2026-11-26T08:27:20+00:00,B-20261126-135231,,,batch_completed_hw_verified,,,Completed full PLATES_FOUR_GCODE execution on hardware.
+92a86b266401,2026-11-26T09:15:56+00:00,B-20261126-144556,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 5s. Running PLATES_FOUR_GCODE on hardware until full completion.
+8d84baa805df,2026-11-26T09:15:56+00:00,B-20261126-144556,,,macro_started,,,Executing full PLATES_FOUR_GCODE sequence on hardware.
+94492629f081,2026-11-26T09:21:01+00:00,B-20261126-144556,,,batch_completed_hw_verified,,,Completed full PLATES_FOUR_GCODE execution on hardware.
+74e0f247289b,2026-11-27T04:39:53+00:00,B-20261127-100953,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 5s. Running PLATES_FOUR_GCODE on hardware until full completion.
+9406f05be814,2026-11-27T04:39:53+00:00,B-20261127-100953,,,macro_started,,,Executing full PLATES_FOUR_GCODE sequence on hardware.
+d95275a4e20c,2026-11-27T04:45:00+00:00,B-20261127-100953,,,batch_completed_hw_verified,,,Completed full PLATES_FOUR_GCODE execution on hardware.
+cde5521cb256,2026-11-27T04:53:35+00:00,B-20261127-102335,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 5s. Running PLATES_FOUR_GCODE on hardware until full completion.
+b89a77f5f678,2026-11-27T04:53:35+00:00,B-20261127-102335,,,macro_started,,,Executing full PLATES_FOUR_GCODE sequence on hardware.
+160e4f67ec09,2026-11-27T04:54:48+00:00,B-20261127-102335,,,macro_execution_error,,,"Error running PLATES_FOUR_GCODE: {""error"":{""code"":400,""message"":""Endstop stepper_x still triggered after retract"",""traceback"":""Traceback (most recent call last):\n\n  File \""/home/robosettle/moonraker/moonraker/components/application"
+c24072f3b3c9,2026-11-27T04:57:20+00:00,B-20261127-102720,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 5s. Running PLATES_FOUR_GCODE on hardware until full completion.
+8e5c1c8aa899,2026-11-27T04:57:20+00:00,B-20261127-102720,,,macro_started,,,Executing full PLATES_FOUR_GCODE sequence on hardware.
+775313994d5a,2026-11-27T04:58:36+00:00,B-20261127-102720,B-20261127-102720-P01,1,plate_completed,,,
+83fcc173d8d3,2026-11-27T04:59:40+00:00,B-20261127-102720,B-20261127-102720-P02,2,plate_completed,,,
+e096f9c63558,2026-11-27T05:00:43+00:00,B-20261127-102720,B-20261127-102720-P03,3,plate_completed,,,
+6c3721052c4c,2026-11-27T05:01:47+00:00,B-20261127-102720,B-20261127-102720-P04,4,plate_completed,,,
+327bf4bd77fa,2026-11-27T05:12:07+00:00,B-20261127-104207,,,batch_created,,,4 plates; media=Nutrient Agar; per-plate lid-open dwell 1s. Running PLATES_FOUR_GCODE EXPOSURE=1 on hardware until full completion.
+ef4a3dd0e6cb,2026-11-27T05:12:07+00:00,B-20261127-104207,,,macro_started,,,Executing full PLATES_FOUR_GCODE EXPOSURE=1 sequence on hardware.
+1e866ad4e108,2026-11-27T05:13:21+00:00,B-20261127-104207,B-20261127-104207-P01,1,plate_completed,,,
+40cf9db9382a,2026-11-27T05:14:25+00:00,B-20261127-104207,B-20261127-104207-P02,2,plate_completed,,,
+c3bb21c0b1bd,2026-11-27T05:15:28+00:00,B-20261127-104207,B-20261127-104207-P03,3,plate_completed,,,
+637fb4185ac5,2026-11-27T05:16:32+00:00,B-20261127-104207,B-20261127-104207-P04,4,plate_completed,,,
+0278ddf9cd73,2026-11-27T05:26:35+00:00,B-20261127-105635,,,batch_created,,,4 plates; media=Nutrient Agar; exposure=1 seconds (1s). Running PLATES_FOUR_GCODE EXPOSURE=1 on hardware until full completion.
+e92f90dc8645,2026-11-27T05:26:35+00:00,B-20261127-105635,,,macro_started,,,Executing full PLATES_FOUR_GCODE EXPOSURE=1 sequence on hardware.
+c0b0371adb2d,2026-11-27T05:26:49+00:00,B-20261127-105635,,,macro_execution_error,,,"Error running PLATES_FOUR_GCODE EXPOSURE=1: {""error"":{""code"":400,""message"":""Endstop stepper_x still triggered after retract"",""traceback"":""Traceback (most recent call last):\n\n  File \""/home/robosettle/moonraker/moonraker/components/application"
+c102a8f444a4,2026-11-27T05:27:14+00:00,B-20261127-105714,,,batch_created,,,4 plates; media=Nutrient Agar; exposure=1 seconds (1s). Running PLATES_FOUR_GCODE EXPOSURE=1 on hardware until full completion.
+b65d27936f30,2026-11-27T05:27:14+00:00,B-20261127-105714,,,macro_started,,,Executing full PLATES_FOUR_GCODE EXPOSURE=1 sequence on hardware.
+890c1d0e0efc,2026-11-27T05:27:32+00:00,B-20261127-105714,,,macro_execution_error,,,"Error running PLATES_FOUR_GCODE EXPOSURE=1: {""error"":{""code"":400,""message"":""Endstop stepper_x still triggered after retract"",""traceback"":""Traceback (most recent call last):\n\n  File \""/home/robosettle/moonraker/moonraker/components/application"
+4aeeeeb81822,2026-11-27T05:29:03+00:00,B-20261127-105903,,,batch_created,,,4 plates; media=Nutrient Agar; exposure=1 seconds (1s). Running PLATES_FOUR_GCODE EXPOSURE=1 on hardware until full completion.
+55cda06213d6,2026-11-27T05:29:03+00:00,B-20261127-105903,,,macro_started,,,Executing full PLATES_FOUR_GCODE EXPOSURE=1 sequence on hardware.
+5762e8b75577,2026-11-27T05:29:20+00:00,B-20261127-105903,,,macro_execution_error,,,"Error running PLATES_FOUR_GCODE EXPOSURE=1: {""error"":{""code"":400,""message"":""Endstop stepper_x still triggered after retract"",""traceback"":""Traceback (most recent call last):\n\n  File \""/home/robosettle/moonraker/moonraker/components/application"
